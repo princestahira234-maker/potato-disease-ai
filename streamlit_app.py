@@ -16,22 +16,23 @@ st.set_page_config(
 
 
 # ==============================
-# CSS DESIGN
+# CSS DESIGN - UI ONLY
 # ==============================
 
 st.markdown("""
 <style>
 
-/* SmartFarm PotatoGuard AI */
-
 :root {
-    --green-dark: #14532d;
+    --green-dark: #123b25;
+    --green-deep: #14532d;
     --green: #238636;
     --green-light: #eaf6ed;
+    --green-soft: #f2f8f3;
     --text: #172b1d;
     --muted: #647568;
     --surface: #ffffff;
     --page: #f4f8f4;
+    --border: #e1ebe2;
 }
 
 .stApp,
@@ -41,19 +42,25 @@ st.markdown("""
 }
 
 [data-testid="stHeader"] {
-    background: rgba(244, 248, 244, 0.92);
+    background: rgba(244, 248, 244, 0.95);
 }
 
 .block-container {
-    max-width: 1200px;
+    max-width: 1250px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
-/* Sidebar */
+/* ==============================
+   SIDEBAR
+============================== */
 
 [data-testid="stSidebar"] {
-    background: #123b25;
+    background: linear-gradient(
+        180deg,
+        #123b25 0%,
+        #14532d 100%
+    );
 }
 
 [data-testid="stSidebar"] * {
@@ -61,11 +68,43 @@ st.markdown("""
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
-    padding: 0.45rem 0.2rem;
-    border-radius: 8px;
+    padding: 0.65rem 0.7rem;
+    border-radius: 10px;
+    font-weight: 600;
 }
 
-/* Hero */
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding: 1.3rem 0.7rem;
+    margin-bottom: 1.3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.sidebar-logo {
+    font-size: 2.7rem;
+    margin-bottom: 0.3rem;
+}
+
+.sidebar-brand h2 {
+    color: white;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.sidebar-brand p {
+    color: #ccebd2;
+    font-size: 0.86rem;
+    margin-top: 0.4rem;
+}
+
+/* ==============================
+   HERO
+============================== */
 
 .hero {
     background: linear-gradient(
@@ -74,69 +113,115 @@ st.markdown("""
         #238636 58%,
         #48a868 100%
     );
-
-    padding: 3.2rem 2rem;
+    padding: 3.7rem 2rem;
     border-radius: 24px;
-    color: #ffffff;
+    color: white;
     text-align: center;
+    box-shadow: 0 12px 30px rgba(20,83,45,0.16);
+    margin-bottom: 1.6rem;
+    position: relative;
+    overflow: hidden;
+}
 
-    box-shadow: 0 12px 30px rgba(20, 83, 45, 0.16);
-    margin-bottom: 1.2rem;
+.hero-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 1.1rem;
+    color: white;
+}
+
+.title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -0.7px;
+    color: white;
 }
 
 .hero p {
     color: #e8f5e9;
     font-size: 1.08rem;
-    margin-top: 0.8rem;
-}
-
-.title {
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.5px;
-}
-
-/* Cards */
-
-.card {
-    background: var(--surface);
-    padding: 1.5rem;
-    border: 1px solid #e1ebe2;
-    border-radius: 18px;
-
-    box-shadow: 0 5px 18px rgba(20, 55, 30, 0.06);
-
-    color: var(--text);
+    margin-top: 1rem;
     line-height: 1.7;
 }
 
-/* Section headings */
+/* ==============================
+   SECTION HEADINGS
+============================== */
 
 .section-title {
     color: var(--green-dark);
     font-size: 1.8rem;
     font-weight: 800;
-    margin: 0.4rem 0 1rem 0;
+    margin: 0.6rem 0 0.5rem 0;
 }
 
-/* Metrics */
+.section-subtitle {
+    color: var(--muted);
+    font-size: 0.98rem;
+    margin-bottom: 1.3rem;
+    line-height: 1.6;
+}
 
-.metric-card {
+/* ==============================
+   CARDS
+============================== */
+
+.card {
     background: var(--surface);
-    padding: 1.25rem;
-    border: 1px solid #e1ebe2;
-    border-radius: 16px;
-    text-align: center;
+    padding: 1.6rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(20,55,30,0.055);
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 0.7rem;
 }
+
+.feature-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 1.4rem;
+    min-height: 155px;
+    box-shadow: 0 4px 15px rgba(20,55,30,0.045);
+}
+
+.feature-icon {
+    font-size: 1.9rem;
+    margin-bottom: 0.6rem;
+}
+
+.feature-card h4 {
+    color: var(--green-dark);
+    font-size: 1.05rem;
+    font-weight: 750;
+    margin: 0 0 0.45rem 0;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* ==============================
+   METRICS
+============================== */
 
 [data-testid="stMetric"] {
-    background: #ffffff;
-    border: 1px solid #e1ebe2;
+    background: white;
+    border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 1rem 1.1rem;
-
-    box-shadow: 0 4px 14px rgba(20, 55, 30, 0.045);
+    padding: 1.15rem 1.1rem;
+    box-shadow: 0 4px 14px rgba(20,55,30,0.045);
 }
 
 [data-testid="stMetricLabel"] {
@@ -149,20 +234,119 @@ st.markdown("""
     font-weight: 800;
 }
 
-/* Image uploader */
+/* ==============================
+   DETECTION
+============================== */
+
+.upload-heading {
+    color: var(--green-dark);
+    font-size: 1.05rem;
+    font-weight: 750;
+    padding: 0.7rem 0;
+    border-bottom: 2px solid #e5efe6;
+    margin-bottom: 1rem;
+}
 
 [data-testid="stFileUploader"] {
-    background: #ffffff;
+    background: white;
     border: 1px dashed #8ab99a;
     border-radius: 16px;
     padding: 1rem;
 }
 
-/* Buttons */
+[data-testid="stImage"] {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.result-heading {
+    color: var(--green-dark);
+    font-size: 1.05rem;
+    font-weight: 750;
+    padding: 0.7rem 0;
+    border-bottom: 2px solid #e5efe6;
+    margin-bottom: 1rem;
+}
+
+/* ==============================
+   DISEASE GUIDE
+============================== */
+
+.disease-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.7rem;
+    box-shadow: 0 5px 18px rgba(20,55,30,0.05);
+    margin-bottom: 1rem;
+    min-height: 100%;
+}
+
+.disease-card h3 {
+    color: var(--green-dark);
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-top: 0;
+}
+
+.disease-card h4 {
+    color: #28623b;
+    font-size: 1rem;
+    margin-top: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+.disease-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+}
+
+.disease-tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.9rem;
+}
+
+/* ==============================
+   ABOUT
+============================== */
+
+.about-highlight {
+    background: linear-gradient(
+        120deg,
+        #eaf6ed,
+        #f7fbf7
+    );
+    border: 1px solid #d8eadb;
+    border-radius: 18px;
+    padding: 1.7rem;
+    margin-bottom: 1rem;
+}
+
+.about-highlight h3 {
+    color: var(--green-dark);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.about-highlight p {
+    color: #425b48;
+    line-height: 1.8;
+}
+
+/* ==============================
+   BUTTONS & ALERTS
+============================== */
 
 .stButton > button {
     background: var(--green);
-    color: #ffffff;
+    color: white;
     border: 0;
     border-radius: 10px;
     font-weight: 700;
@@ -170,23 +354,46 @@ st.markdown("""
 
 .stButton > button:hover {
     background: var(--green-dark);
-    color: #ffffff;
+    color: white;
     border: 0;
 }
-
-/* Alerts */
 
 [data-testid="stAlert"] {
     border-radius: 12px;
 }
 
-/* Divider */
-
 hr {
     border-color: #dce8de;
 }
 
-/* Responsive design */
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+    text-align: center;
+    padding: 1.8rem 1rem;
+    margin-top: 3rem;
+    border-top: 1px solid #dce8de;
+    color: #647568;
+}
+
+.footer h3 {
+    color: var(--green-dark);
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.footer p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
 
 @media (max-width: 768px) {
 
@@ -195,12 +402,17 @@ hr {
     }
 
     .hero {
-        padding: 2.2rem 1rem;
+        padding: 2.5rem 1rem;
         border-radius: 18px;
     }
 
-    .card {
-        padding: 1.1rem;
+    .title {
+        font-size: 2rem;
+    }
+
+    .card,
+    .disease-card {
+        padding: 1.2rem;
     }
 
     .section-title {
@@ -241,10 +453,21 @@ class_names = [
 # SIDEBAR
 # ==============================
 
-st.sidebar.title("🌾 SmartFarm")
+st.sidebar.markdown("""
+<div class="sidebar-brand">
 
-st.sidebar.write(
-    "PotatoGuard AI"
+    <div class="sidebar-logo">🌾</div>
+
+    <h2>SmartFarm</h2>
+
+    <p>PotatoGuard AI</p>
+
+</div>
+""", unsafe_allow_html=True)
+
+
+st.sidebar.markdown(
+    "**Navigation**"
 )
 
 
@@ -255,7 +478,15 @@ page = st.sidebar.radio(
         "🔍 Detection",
         "📚 Disease Guide",
         "ℹ️ About"
-    ]
+    ],
+    label_visibility="collapsed"
+)
+
+
+st.sidebar.markdown("---")
+
+st.sidebar.caption(
+    "AI-powered agriculture intelligence"
 )
 
 
@@ -268,20 +499,33 @@ if page == "🏠 Home":
     st.markdown("""
     <div class="hero">
 
+        <div class="hero-label">
+            AI-POWERED AGRICULTURE
+        </div>
+
         <div class="title">
             🌾 SmartFarm PotatoGuard AI
         </div>
 
         <p>
             Intelligent Potato Disease Detection
-            using Deep Learning
+            <br>
+            Powered by Deep Learning and Computer Vision
         </p>
 
     </div>
     """, unsafe_allow_html=True)
 
 
-    st.write("")
+    st.markdown(
+        '<h2 class="section-title">📊 System Overview</h2>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<p class="section-subtitle">A quick overview of the AI detection system.</p>',
+        unsafe_allow_html=True
+    )
 
 
     c1, c2, c3, c4 = st.columns(4)
@@ -323,25 +567,91 @@ if page == "🏠 Home":
 
 
     st.markdown(
-    """
+        '<h2 class="section-title">🚀 Platform Features</h2>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<p class="section-subtitle">Smart tools designed to support potato crop health monitoring.</p>',
+        unsafe_allow_html=True
+    )
+
+
+    f1, f2, f3 = st.columns(3)
+
+
+    with f1:
+
+        st.markdown("""
+        <div class="feature-card">
+
+            <div class="feature-icon">🔬</div>
+
+            <h4>Disease Detection</h4>
+
+            <p>
+                Analyze potato leaf images
+                using a trained deep learning model.
+            </p>
+
+        </div>
+        """, unsafe_allow_html=True)
+
+
+    with f2:
+
+        st.markdown("""
+        <div class="feature-card">
+
+            <div class="feature-icon">📊</div>
+
+            <h4>Confidence Analysis</h4>
+
+            <p>
+                View model prediction confidence
+                and disease severity information.
+            </p>
+
+        </div>
+        """, unsafe_allow_html=True)
+
+
+    with f3:
+
+        st.markdown("""
+        <div class="feature-card">
+
+            <div class="feature-icon">🌱</div>
+
+            <h4>Management Guidance</h4>
+
+            <p>
+                Explore disease information,
+                prevention tips and recommendations.
+            </p>
+
+        </div>
+        """, unsafe_allow_html=True)
+
+
+    st.write("")
+
+
+    st.markdown("""
     <div class="card">
 
-    ## 🚀 Features
+        <h3 style="color:#14532d;">
+            🌿 How SmartFarm Works
+        </h3>
 
-    ✅ Early Disease Detection
-
-    ✅ AI Based Prediction
-
-    ✅ Confidence Score
-
-    ✅ Disease Management Guide
-
-    ✅ Farmer Friendly System
+        <p>
+            Upload a potato leaf image, let the AI model
+            analyze it, and view the predicted plant condition
+            with confidence and recommended actions.
+        </p>
 
     </div>
-    """,
-    unsafe_allow_html=True
-    )
+    """, unsafe_allow_html=True)
 
 
 # ==============================
@@ -351,30 +661,34 @@ if page == "🏠 Home":
 elif page == "🔍 Detection":
 
     st.markdown(
-    """
-    <h2 class="section-title">
-        🔍 AI Disease Detection
-    </h2>
-    """,
-    unsafe_allow_html=True
+        '<h2 class="section-title">🔍 AI Disease Detection</h2>',
+        unsafe_allow_html=True
     )
-
 
     st.markdown(
-    """
+        '<p class="section-subtitle">Upload a potato leaf image to analyze its health condition using our CNN model.</p>',
+        unsafe_allow_html=True
+    )
+
+
+    st.markdown("""
     <div class="card">
 
-    Upload potato leaf image and AI model
-    will detect disease automatically.
+        <h4 style="color:#14532d; margin-top:0;">
+            📤 Upload Your Potato Leaf
+        </h4>
+
+        <p style="color:#647568;">
+            Select a clear JPG, JPEG or PNG image
+            of a potato leaf for AI-based disease detection.
+        </p>
 
     </div>
-    """,
-    unsafe_allow_html=True
-    )
+    """, unsafe_allow_html=True)
 
 
     uploaded_file = st.file_uploader(
-        "📤 Upload Potato Leaf Image",
+        "Upload Potato Leaf Image",
         type=["jpg", "jpeg", "png"]
     )
 
@@ -394,12 +708,8 @@ elif page == "🔍 Detection":
         with col1:
 
             st.markdown(
-            """
-            <div class="card">
-                📷 Uploaded Image
-            </div>
-            """,
-            unsafe_allow_html=True
+                '<div class="upload-heading">📷 Uploaded Leaf Image</div>',
+                unsafe_allow_html=True
             )
 
 
@@ -456,12 +766,8 @@ elif page == "🔍 Detection":
         with col2:
 
             st.markdown(
-            """
-            <div class="card">
-                🤖 AI Prediction Result
-            </div>
-            """,
-            unsafe_allow_html=True
+                '<div class="result-heading">🤖 AI Prediction Result</div>',
+                unsafe_allow_html=True
             )
 
 
@@ -565,12 +871,8 @@ elif page == "🔍 Detection":
 
 
         st.markdown(
-        """
-        <h2 class="section-title">
-            🌱 Recommended Actions
-        </h2>
-        """,
-        unsafe_allow_html=True
+            '<h2 class="section-title">🌱 Recommended Actions</h2>',
+            unsafe_allow_html=True
         )
 
 
@@ -627,12 +929,8 @@ elif page == "🔍 Detection":
 
 
         st.markdown(
-        """
-        <h2 class="section-title">
-            📋 AI Analysis Summary
-        </h2>
-        """,
-        unsafe_allow_html=True
+            '<h2 class="section-title">📋 AI Analysis Summary</h2>',
+            unsafe_allow_html=True
         )
 
 
@@ -670,138 +968,141 @@ elif page == "🔍 Detection":
 elif page == "📚 Disease Guide":
 
     st.markdown(
-    """
-    <h2 class="section-title">
-        📚 Potato Disease Guide
-    </h2>
-    """,
-    unsafe_allow_html=True
+        '<h2 class="section-title">📚 Potato Disease Guide</h2>',
+        unsafe_allow_html=True
     )
-
 
     st.markdown(
-    """
-    <div class="card">
-
-    ## 🟠 Early Blight
-
-    ### Symptoms
-
-    • Brown circular spots on leaves
-
-    • Yellowing around infected area
-
-    • Leaf dropping
-
-
-    ### Causes
-
-    • Alternaria fungus
-
-    • Warm humid conditions
-
-    • Poor field management
-
-
-    ### Prevention
-
-    • Crop rotation
-
-    • Remove infected leaves
-
-    • Maintain plant spacing
-
-
-    ### Treatment
-
-    • Apply recommended fungicide
-
-    • Improve air circulation
-
-    </div>
-    """,
-    unsafe_allow_html=True
+        '<p class="section-subtitle">Learn about common potato leaf conditions, symptoms, causes and prevention.</p>',
+        unsafe_allow_html=True
     )
 
 
-    st.write("")
+    st.markdown("""
+    <div class="disease-card">
 
+        <div class="disease-tag">🟠 DISEASE 01</div>
 
-    st.markdown(
-    """
-    <div class="card">
+        <h3>Early Blight</h3>
 
-    ## 🔴 Late Blight
+        <p>
+            Early blight is a common potato disease
+            caused by the fungus Alternaria.
+        </p>
 
-    ### Symptoms
+        <h4>🔎 Symptoms</h4>
 
-    • Dark brown patches
+        <p>
+            • Brown circular spots on leaves<br>
+            • Yellowing around infected area<br>
+            • Leaf dropping
+        </p>
 
-    • Water soaked lesions
+        <h4>🧬 Causes</h4>
 
-    • Fast disease spreading
+        <p>
+            • Alternaria fungus<br>
+            • Warm humid conditions<br>
+            • Poor field management
+        </p>
 
+        <h4>🛡️ Prevention</h4>
 
-    ### Causes
+        <p>
+            • Crop rotation<br>
+            • Remove infected leaves<br>
+            • Maintain plant spacing
+        </p>
 
-    • Phytophthora infestans
+        <h4>💊 Treatment</h4>
 
-    • High humidity
-
-    • Excess moisture
-
-
-    ### Prevention
-
-    • Healthy seed selection
-
-    • Proper drainage
-
-    • Regular monitoring
-
-
-    ### Treatment
-
-    • Immediate fungicide application
-
-    • Remove infected plants
-
-    </div>
-    """,
-    unsafe_allow_html=True
-    )
-
-
-    st.write("")
-
-
-    st.markdown(
-    """
-    <div class="card">
-
-    ## 🟢 Healthy Potato Plant
-
-    ### Indicators
-
-    • Green leaves
-
-    • No spots
-
-    • Strong growth
-
-
-    ### Best Practices
-
-    • Balanced fertilizer
-
-    • Proper irrigation
-
-    • Regular inspection
+        <p>
+            • Apply recommended fungicide<br>
+            • Improve air circulation
+        </p>
 
     </div>
-    """,
-    unsafe_allow_html=True
-    )
+    """, unsafe_allow_html=True)
+
+
+    st.markdown("""
+    <div class="disease-card">
+
+        <div class="disease-tag">🔴 DISEASE 02</div>
+
+        <h3>Late Blight</h3>
+
+        <p>
+            Late blight is a serious potato disease
+            caused by Phytophthora infestans.
+        </p>
+
+        <h4>🔎 Symptoms</h4>
+
+        <p>
+            • Dark brown patches<br>
+            • Water soaked lesions<br>
+            • Fast disease spreading
+        </p>
+
+        <h4>🧬 Causes</h4>
+
+        <p>
+            • Phytophthora infestans<br>
+            • High humidity<br>
+            • Excess moisture
+        </p>
+
+        <h4>🛡️ Prevention</h4>
+
+        <p>
+            • Healthy seed selection<br>
+            • Proper drainage<br>
+            • Regular monitoring
+        </p>
+
+        <h4>💊 Treatment</h4>
+
+        <p>
+            • Immediate fungicide application<br>
+            • Remove infected plants
+        </p>
+
+    </div>
+    """, unsafe_allow_html=True)
+
+
+    st.markdown("""
+    <div class="disease-card">
+
+        <div class="disease-tag">🟢 HEALTHY CONDITION</div>
+
+        <h3>Healthy Potato Plant</h3>
+
+        <p>
+            A healthy potato plant generally shows
+            strong growth and green leaves without
+            visible disease symptoms.
+        </p>
+
+        <h4>🔎 Indicators</h4>
+
+        <p>
+            • Green leaves<br>
+            • No visible spots<br>
+            • Strong growth
+        </p>
+
+        <h4>🌱 Best Practices</h4>
+
+        <p>
+            • Balanced fertilizer<br>
+            • Proper irrigation<br>
+            • Regular inspection
+        </p>
+
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ==============================
@@ -811,88 +1112,126 @@ elif page == "📚 Disease Guide":
 elif page == "ℹ️ About":
 
     st.markdown(
-    """
-    <h2 class="section-title">
-        ℹ️ About SmartFarm PotatoGuard AI
-    </h2>
-    """,
-    unsafe_allow_html=True
+        '<h2 class="section-title">ℹ️ About SmartFarm PotatoGuard AI</h2>',
+        unsafe_allow_html=True
     )
+
+    st.markdown(
+        '<p class="section-subtitle">An AI-powered solution for intelligent potato crop health monitoring.</p>',
+        unsafe_allow_html=True
+    )
+
+
+    st.markdown("""
+    <div class="about-highlight">
+
+        <h3>🌾 Project Overview</h3>
+
+        <p>
+            SmartFarm PotatoGuard AI is an AI-based
+            agriculture system designed to detect
+            potato leaf diseases using Deep Learning
+            and Computer Vision.
+            The system analyzes uploaded leaf images
+            and predicts their condition using a
+            Convolutional Neural Network.
+        </p>
+
+    </div>
+    """, unsafe_allow_html=True)
 
 
     st.markdown(
-    """
+        '<h2 class="section-title">🤖 Technology Stack</h2>',
+        unsafe_allow_html=True
+    )
+
+
+    t1, t2 = st.columns(2)
+
+
+    with t1:
+
+        st.markdown("""
+        <div class="card">
+
+            <h3 style="color:#14532d;">
+                🧠 Artificial Intelligence
+            </h3>
+
+            <p>
+                • Convolutional Neural Network (CNN)<br>
+                • Deep Learning Classification<br>
+                • Confidence Score Analysis
+            </p>
+
+        </div>
+        """, unsafe_allow_html=True)
+
+
+    with t2:
+
+        st.markdown("""
+        <div class="card">
+
+            <h3 style="color:#14532d;">
+                💻 Development Tools
+            </h3>
+
+            <p>
+                • Python<br>
+                • TensorFlow<br>
+                • NumPy<br>
+                • Streamlit<br>
+                • Pillow
+            </p>
+
+        </div>
+        """, unsafe_allow_html=True)
+
+
+    st.write("")
+
+
+    st.markdown(
+        '<h2 class="section-title">🚀 Key Benefits</h2>',
+        unsafe_allow_html=True
+    )
+
+
+    st.markdown("""
     <div class="card">
 
-    ## 🌾 Project Overview
+        ✅ Early disease detection support<br><br>
 
-    SmartFarm PotatoGuard AI is an AI based
-    agriculture system designed to detect
-    potato leaf diseases using Deep Learning
-    and Computer Vision.
+        ✅ AI-based image classification<br><br>
 
+        ✅ Confidence score analysis<br><br>
 
-    ## 🤖 Technology
+        ✅ Disease management guidance<br><br>
 
-    The system uses:
-
-    • Convolutional Neural Network (CNN)
-
-    • Image Processing
-
-    • Deep Learning Classification
-
-    • Confidence Score Analysis
-
-
-    ## 🚀 Benefits
-
-    ✅ Early disease detection
-
-    ✅ Reduced crop loss
-
-    ✅ Faster decisions
-
-    ✅ Farmer friendly interface
+        ✅ Farmer-friendly interface
 
     </div>
-    """,
-    unsafe_allow_html=True
-    )
+    """, unsafe_allow_html=True)
 
 
 # ==============================
 # FOOTER
 # ==============================
 
-st.write("")
+st.markdown("""
+<div class="footer">
 
+    <h3>🌾 SmartFarm PotatoGuard AI</h3>
 
-st.markdown(
-"""
-<div style="
-text-align:center;
-color:#6b7280;
-margin-top:50px;
-">
-
-<hr>
-
-<h4>
-🌾 SmartFarm PotatoGuard AI
-</h4>
-
-Intelligent Potato Disease Detection System
-
-<br>
-
-Powered by Deep Learning & Computer Vision
-
-<br><br>
-
-© 2026 Smart Agriculture Initiative
+    <p>
+        Intelligent Potato Disease Detection System
+        <br>
+        Powered by Deep Learning & Computer Vision
+        <br><br>
+        © 2026 Smart Agriculture Initiative
+    </p>
 
 </div>
-""",
-unsafe_allow_html=True
-)
+""", unsafe_allow_html=True)

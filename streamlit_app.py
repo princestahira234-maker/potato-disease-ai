@@ -16,23 +16,20 @@ st.set_page_config(
 
 
 # ==============================
-# CSS DESIGN - UI ONLY
+# CSS DESIGN
 # ==============================
 
 st.markdown("""
 <style>
 
 :root {
-    --green-dark: #123b25;
-    --green-deep: #14532d;
+    --green-dark: #14532d;
     --green: #238636;
     --green-light: #eaf6ed;
-    --green-soft: #f2f8f3;
     --text: #172b1d;
     --muted: #647568;
     --surface: #ffffff;
     --page: #f4f8f4;
-    --border: #e1ebe2;
 }
 
 .stApp,
@@ -42,25 +39,19 @@ st.markdown("""
 }
 
 [data-testid="stHeader"] {
-    background: rgba(244, 248, 244, 0.95);
+    background: rgba(244,248,244,0.92);
 }
 
 .block-container {
-    max-width: 1250px;
+    max-width: 1200px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
-/* ==============================
-   SIDEBAR
-============================== */
+/* SIDEBAR */
 
 [data-testid="stSidebar"] {
-    background: linear-gradient(
-        180deg,
-        #123b25 0%,
-        #14532d 100%
-    );
+    background: #123b25;
 }
 
 [data-testid="stSidebar"] * {
@@ -68,8 +59,8 @@ st.markdown("""
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
-    padding: 0.65rem 0.7rem;
-    border-radius: 10px;
+    padding: 0.55rem;
+    border-radius: 9px;
     font-weight: 600;
 }
 
@@ -77,175 +68,122 @@ st.markdown("""
     background: rgba(255,255,255,0.12);
 }
 
-.sidebar-brand {
-    text-align: center;
-    padding: 1.3rem 0.7rem;
-    margin-bottom: 1.3rem;
-    border-bottom: 1px solid rgba(255,255,255,0.18);
-}
-
-.sidebar-logo {
-    font-size: 2.7rem;
-    margin-bottom: 0.3rem;
-}
-
-.sidebar-brand h2 {
-    color: white;
-    font-size: 1.35rem;
-    font-weight: 800;
-    margin: 0;
-}
-
-.sidebar-brand p {
-    color: #ccebd2;
-    font-size: 0.86rem;
-    margin-top: 0.4rem;
-}
-
-/* ==============================
-   HERO
-============================== */
+/* HERO */
 
 .hero {
-    background: linear-gradient(
-        125deg,
-        #123b25 0%,
-        #238636 58%,
-        #48a868 100%
-    );
-    padding: 3.7rem 2rem;
+    background: linear-gradient(125deg,#123b25,#238636,#48a868);
+    padding: 55px 25px;
     border-radius: 24px;
     color: white;
     text-align: center;
     box-shadow: 0 12px 30px rgba(20,83,45,0.16);
-    margin-bottom: 1.6rem;
-    position: relative;
-    overflow: hidden;
+    margin-bottom: 25px;
 }
 
 .hero-label {
     display: inline-block;
     background: rgba(255,255,255,0.15);
     border: 1px solid rgba(255,255,255,0.25);
-    padding: 0.4rem 1rem;
+    padding: 8px 18px;
     border-radius: 30px;
-    font-size: 0.83rem;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 1px;
-    margin-bottom: 1.1rem;
+    margin-bottom: 15px;
     color: white;
 }
 
-.title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 850;
-    line-height: 1.2;
-    letter-spacing: -0.7px;
-    color: white;
+.hero h1 {
+    color: white !important;
+    font-size: clamp(28px,4vw,43px);
+    font-weight: 800;
+    margin: 8px 0;
 }
 
 .hero p {
-    color: #e8f5e9;
-    font-size: 1.08rem;
-    margin-top: 1rem;
+    color: #e8f5e9 !important;
+    font-size: 17px;
     line-height: 1.7;
+    margin-top: 12px;
 }
 
-/* ==============================
-   SECTION HEADINGS
-============================== */
+/* SECTION HEADINGS */
 
 .section-title {
-    color: var(--green-dark);
+    color: #14532d;
     font-size: 1.8rem;
     font-weight: 800;
-    margin: 0.6rem 0 0.5rem 0;
+    margin: 0.5rem 0;
 }
 
 .section-subtitle {
-    color: var(--muted);
-    font-size: 0.98rem;
-    margin-bottom: 1.3rem;
-    line-height: 1.6;
+    color: #647568;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
 }
 
-/* ==============================
-   CARDS
-============================== */
+/* CARDS */
 
 .card {
-    background: var(--surface);
-    padding: 1.6rem;
-    border: 1px solid var(--border);
+    background: white;
+    padding: 1.5rem;
+    border: 1px solid #e1ebe2;
     border-radius: 18px;
-    box-shadow: 0 5px 18px rgba(20,55,30,0.055);
-    color: var(--text);
-    line-height: 1.75;
-    margin-bottom: 0.7rem;
+    box-shadow: 0 5px 18px rgba(20,55,30,0.05);
+    color: #172b1d;
+    line-height: 1.7;
+    margin-bottom: 12px;
 }
 
 .feature-card {
     background: white;
-    border: 1px solid var(--border);
+    border: 1px solid #e1ebe2;
     border-radius: 17px;
-    padding: 1.4rem;
+    padding: 22px;
     min-height: 155px;
     box-shadow: 0 4px 15px rgba(20,55,30,0.045);
 }
 
 .feature-icon {
-    font-size: 1.9rem;
-    margin-bottom: 0.6rem;
+    font-size: 30px;
+    margin-bottom: 10px;
 }
 
 .feature-card h4 {
-    color: var(--green-dark);
-    font-size: 1.05rem;
+    color: #14532d;
+    font-size: 17px;
     font-weight: 750;
-    margin: 0 0 0.45rem 0;
+    margin: 0 0 8px 0;
 }
 
 .feature-card p {
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.55;
+    color: #647568;
+    font-size: 14px;
+    line-height: 1.6;
     margin: 0;
 }
 
-/* ==============================
-   METRICS
-============================== */
+/* METRICS */
 
 [data-testid="stMetric"] {
     background: white;
-    border: 1px solid var(--border);
+    border: 1px solid #e1ebe2;
     border-radius: 16px;
-    padding: 1.15rem 1.1rem;
+    padding: 1rem;
     box-shadow: 0 4px 14px rgba(20,55,30,0.045);
 }
 
 [data-testid="stMetricLabel"] {
-    color: var(--muted);
+    color: #647568;
     font-weight: 600;
 }
 
 [data-testid="stMetricValue"] {
-    color: var(--green-dark);
+    color: #14532d;
     font-weight: 800;
 }
 
-/* ==============================
-   DETECTION
-============================== */
-
-.upload-heading {
-    color: var(--green-dark);
-    font-size: 1.05rem;
-    font-weight: 750;
-    padding: 0.7rem 0;
-    border-bottom: 2px solid #e5efe6;
-    margin-bottom: 1rem;
-}
+/* UPLOADER */
 
 [data-testid="stFileUploader"] {
     background: white;
@@ -254,85 +192,69 @@ st.markdown("""
     padding: 1rem;
 }
 
-[data-testid="stImage"] {
-    border-radius: 15px;
-    overflow: hidden;
-}
+/* DETECTION */
 
+.upload-heading,
 .result-heading {
-    color: var(--green-dark);
-    font-size: 1.05rem;
+    color: #14532d;
+    font-size: 17px;
     font-weight: 750;
-    padding: 0.7rem 0;
+    padding: 12px 0;
     border-bottom: 2px solid #e5efe6;
-    margin-bottom: 1rem;
+    margin-bottom: 15px;
 }
 
-/* ==============================
-   DISEASE GUIDE
-============================== */
+/* DISEASE GUIDE */
 
 .disease-card {
     background: white;
-    border: 1px solid var(--border);
+    border: 1px solid #e1ebe2;
     border-radius: 18px;
-    padding: 1.7rem;
+    padding: 25px;
     box-shadow: 0 5px 18px rgba(20,55,30,0.05);
-    margin-bottom: 1rem;
-    min-height: 100%;
+    margin-bottom: 15px;
 }
 
 .disease-card h3 {
-    color: var(--green-dark);
-    font-size: 1.35rem;
+    color: #14532d;
+    font-size: 22px;
     font-weight: 800;
-    margin-top: 0;
 }
 
 .disease-card h4 {
     color: #28623b;
-    font-size: 1rem;
-    margin-top: 1.1rem;
-    margin-bottom: 0.4rem;
+    font-size: 16px;
+    margin-top: 18px;
 }
 
 .disease-card p {
-    color: var(--muted);
+    color: #647568;
     line-height: 1.8;
-    margin-bottom: 0.5rem;
 }
 
 .disease-tag {
     display: inline-block;
-    background: var(--green-light);
-    color: var(--green-dark);
-    padding: 0.35rem 0.8rem;
+    background: #eaf6ed;
+    color: #14532d;
+    padding: 6px 13px;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 12px;
     font-weight: 700;
-    margin-bottom: 0.9rem;
 }
 
-/* ==============================
-   ABOUT
-============================== */
+/* ABOUT */
 
 .about-highlight {
-    background: linear-gradient(
-        120deg,
-        #eaf6ed,
-        #f7fbf7
-    );
+    background: linear-gradient(120deg,#eaf6ed,#f7fbf7);
     border: 1px solid #d8eadb;
     border-radius: 18px;
-    padding: 1.7rem;
-    margin-bottom: 1rem;
+    padding: 25px;
+    margin-bottom: 20px;
 }
 
 .about-highlight h3 {
-    color: var(--green-dark);
-    font-size: 1.35rem;
-    font-weight: 800;
+    color: #14532d;
+    font-size: 22px;
 }
 
 .about-highlight p {
@@ -340,12 +262,14 @@ st.markdown("""
     line-height: 1.8;
 }
 
-/* ==============================
-   BUTTONS & ALERTS
-============================== */
+/* ALERTS AND BUTTONS */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
 
 .stButton > button {
-    background: var(--green);
+    background: #238636;
     color: white;
     border: 0;
     border-radius: 10px;
@@ -353,66 +277,47 @@ st.markdown("""
 }
 
 .stButton > button:hover {
-    background: var(--green-dark);
+    background: #14532d;
     color: white;
-    border: 0;
 }
 
-[data-testid="stAlert"] {
-    border-radius: 12px;
-}
-
-hr {
-    border-color: #dce8de;
-}
-
-/* ==============================
-   FOOTER
-============================== */
+/* FOOTER */
 
 .footer {
     text-align: center;
-    padding: 1.8rem 1rem;
-    margin-top: 3rem;
+    padding: 25px 10px;
+    margin-top: 40px;
     border-top: 1px solid #dce8de;
     color: #647568;
 }
 
 .footer h3 {
-    color: var(--green-dark);
-    font-size: 1.15rem;
+    color: #14532d;
+    font-size: 19px;
     font-weight: 800;
-    margin-bottom: 0.5rem;
 }
 
 .footer p {
-    font-size: 0.88rem;
+    font-size: 14px;
     line-height: 1.8;
-    margin: 0;
 }
 
-/* ==============================
-   RESPONSIVE
-============================== */
+/* RESPONSIVE */
 
-@media (max-width: 768px) {
+@media (max-width:768px) {
 
     .block-container {
         padding: 1rem 1rem 2rem 1rem;
     }
 
     .hero {
-        padding: 2.5rem 1rem;
+        padding: 35px 15px;
         border-radius: 18px;
-    }
-
-    .title {
-        font-size: 2rem;
     }
 
     .card,
     .disease-card {
-        padding: 1.2rem;
+        padding: 18px;
     }
 
     .section-title {
@@ -425,7 +330,7 @@ hr {
 
 
 # ==============================
-# LOAD MODEL
+# LOAD MODEL - UNCHANGED
 # ==============================
 
 @st.cache_resource
@@ -454,21 +359,29 @@ class_names = [
 # ==============================
 
 st.sidebar.markdown("""
-<div class="sidebar-brand">
+<div style="
+    text-align:center;
+    padding:25px 10px;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    margin-bottom:20px;
+">
 
-    <div class="sidebar-logo">🌾</div>
+    <div style="font-size:42px;">🌾</div>
 
-    <h2>SmartFarm</h2>
+    <h2 style="
+        color:white;
+        font-size:23px;
+        margin:5px 0;
+    ">SmartFarm</h2>
 
-    <p>PotatoGuard AI</p>
+    <p style="
+        color:#ccebd2;
+        font-size:14px;
+        margin:0;
+    ">PotatoGuard AI</p>
 
 </div>
 """, unsafe_allow_html=True)
-
-
-st.sidebar.markdown(
-    "**Navigation**"
-)
 
 
 page = st.sidebar.radio(
@@ -478,8 +391,7 @@ page = st.sidebar.radio(
         "🔍 Detection",
         "📚 Disease Guide",
         "ℹ️ About"
-    ],
-    label_visibility="collapsed"
+    ]
 )
 
 
@@ -498,21 +410,19 @@ if page == "🏠 Home":
 
     st.markdown("""
     <div class="hero">
-
         <div class="hero-label">
             AI-POWERED AGRICULTURE
         </div>
 
-        <div class="title">
+        <h1>
             🌾 SmartFarm PotatoGuard AI
-        </div>
+        </h1>
 
         <p>
             Intelligent Potato Disease Detection
             <br>
             Powered by Deep Learning and Computer Vision
         </p>
-
     </div>
     """, unsafe_allow_html=True)
 
@@ -530,37 +440,17 @@ if page == "🏠 Home":
 
     c1, c2, c3, c4 = st.columns(4)
 
-
     with c1:
-
-        st.metric(
-            "Disease Classes",
-            "3"
-        )
-
+        st.metric("Disease Classes", "3")
 
     with c2:
-
-        st.metric(
-            "AI Model",
-            "CNN"
-        )
-
+        st.metric("AI Model", "CNN")
 
     with c3:
-
-        st.metric(
-            "Image Size",
-            "224x224"
-        )
-
+        st.metric("Image Size", "224x224")
 
     with c4:
-
-        st.metric(
-            "Status",
-            "Active"
-        )
+        st.metric("Status", "Active")
 
 
     st.write("")
@@ -579,57 +469,39 @@ if page == "🏠 Home":
 
     f1, f2, f3 = st.columns(3)
 
-
     with f1:
-
         st.markdown("""
         <div class="feature-card">
-
             <div class="feature-icon">🔬</div>
-
             <h4>Disease Detection</h4>
-
             <p>
                 Analyze potato leaf images
                 using a trained deep learning model.
             </p>
-
         </div>
         """, unsafe_allow_html=True)
 
-
     with f2:
-
         st.markdown("""
         <div class="feature-card">
-
             <div class="feature-icon">📊</div>
-
             <h4>Confidence Analysis</h4>
-
             <p>
                 View model prediction confidence
                 and disease severity information.
             </p>
-
         </div>
         """, unsafe_allow_html=True)
 
-
     with f3:
-
         st.markdown("""
         <div class="feature-card">
-
             <div class="feature-icon">🌱</div>
-
             <h4>Management Guidance</h4>
-
             <p>
                 Explore disease information,
                 prevention tips and recommendations.
             </p>
-
         </div>
         """, unsafe_allow_html=True)
 
@@ -673,8 +545,7 @@ elif page == "🔍 Detection":
 
     st.markdown("""
     <div class="card">
-
-        <h4 style="color:#14532d; margin-top:0;">
+        <h4 style="color:#14532d;">
             📤 Upload Your Potato Leaf
         </h4>
 
@@ -682,7 +553,6 @@ elif page == "🔍 Detection":
             Select a clear JPG, JPEG or PNG image
             of a potato leaf for AI-based disease detection.
         </p>
-
     </div>
     """, unsafe_allow_html=True)
 
@@ -703,8 +573,6 @@ elif page == "🔍 Detection":
         col1, col2 = st.columns(2)
 
 
-        # IMAGE DISPLAY
-
         with col1:
 
             st.markdown(
@@ -712,29 +580,25 @@ elif page == "🔍 Detection":
                 unsafe_allow_html=True
             )
 
-
             st.image(
                 image,
                 use_container_width=True
             )
 
 
-        # MODEL PREDICTION
+        # MODEL PREPROCESSING - UNCHANGED
 
         img = image.resize(
             (224, 224)
         )
 
-
         img = np.array(
             img
         )
 
-
         img = img.astype(
             "float32"
         ) / 255.0
-
 
         img = np.expand_dims(
             img,
@@ -742,26 +606,23 @@ elif page == "🔍 Detection":
         )
 
 
+        # MODEL PREDICTION - UNCHANGED
+
         prediction = model.predict(
             img,
             verbose=0
         )
 
-
         index = np.argmax(
             prediction
         )
 
-
         predicted_class = class_names[index]
-
 
         confidence = float(
             np.max(prediction)
         ) * 100
 
-
-        # RESULT DISPLAY
 
         with col2:
 
@@ -779,7 +640,6 @@ elif page == "🔍 Detection":
 
                 severity = "Low"
 
-
             elif predicted_class == "Early Blight":
 
                 st.warning(
@@ -787,7 +647,6 @@ elif page == "🔍 Detection":
                 )
 
                 severity = "Medium"
-
 
             else:
 
@@ -803,12 +662,10 @@ elif page == "🔍 Detection":
                 predicted_class
             )
 
-
             st.metric(
                 "Confidence",
                 f"{confidence:.2f}%"
             )
-
 
             st.progress(
                 int(confidence)
@@ -821,13 +678,11 @@ elif page == "🔍 Detection":
                     "High Confidence Prediction"
                 )
 
-
             elif confidence >= 70:
 
                 st.warning(
                     "Moderate Confidence Prediction"
                 )
-
 
             else:
 
@@ -838,7 +693,6 @@ elif page == "🔍 Detection":
 
             st.write("")
 
-
             st.subheader(
                 "📊 Disease Severity"
             )
@@ -846,29 +700,20 @@ elif page == "🔍 Detection":
 
             if severity == "Low":
 
-                st.success(
-                    severity
-                )
-
+                st.success(severity)
 
             elif severity == "Medium":
 
-                st.warning(
-                    severity
-                )
-
+                st.warning(severity)
 
             else:
 
-                st.error(
-                    severity
-                )
+                st.error(severity)
 
 
-        # RECOMMENDATIONS
+        # RECOMMENDATIONS - UNCHANGED
 
         st.write("")
-
 
         st.markdown(
             '<h2 class="section-title">🌱 Recommended Actions</h2>',
@@ -878,8 +723,7 @@ elif page == "🔍 Detection":
 
         if predicted_class == "Healthy":
 
-            st.info(
-            """
+            st.info("""
             ✅ Plant is healthy.
 
             • Continue monitoring
@@ -887,14 +731,11 @@ elif page == "🔍 Detection":
             • Maintain irrigation
 
             • Keep field clean
-            """
-            )
-
+            """)
 
         elif predicted_class == "Early Blight":
 
-            st.warning(
-            """
+            st.warning("""
             ⚠️ Early Blight Management:
 
             • Remove infected leaves
@@ -904,14 +745,11 @@ elif page == "🔍 Detection":
             • Apply suitable fungicide
 
             • Monitor nearby plants
-            """
-            )
-
+            """)
 
         else:
 
-            st.error(
-            """
+            st.error("""
             🚨 Late Blight Management:
 
             • Remove infected plants
@@ -919,14 +757,12 @@ elif page == "🔍 Detection":
             • Apply fungicide quickly
 
             • Check surrounding crops
-            """
-            )
+            """)
 
 
         # SUMMARY
 
         st.write("")
-
 
         st.markdown(
             '<h2 class="section-title">📋 AI Analysis Summary</h2>',
@@ -936,29 +772,14 @@ elif page == "🔍 Detection":
 
         s1, s2, s3 = st.columns(3)
 
-
         with s1:
-
-            st.metric(
-                "Disease",
-                predicted_class
-            )
-
+            st.metric("Disease", predicted_class)
 
         with s2:
-
-            st.metric(
-                "Accuracy",
-                f"{confidence:.1f}%"
-            )
-
+            st.metric("Accuracy", f"{confidence:.1f}%")
 
         with s3:
-
-            st.metric(
-                "Status",
-                "Completed"
-            )
+            st.metric("Status", "Completed")
 
 
 # ==============================
@@ -1141,14 +962,7 @@ elif page == "ℹ️ About":
     """, unsafe_allow_html=True)
 
 
-    st.markdown(
-        '<h2 class="section-title">🤖 Technology Stack</h2>',
-        unsafe_allow_html=True
-    )
-
-
     t1, t2 = st.columns(2)
-
 
     with t1:
 
@@ -1192,25 +1006,20 @@ elif page == "ℹ️ About":
 
     st.write("")
 
-
-    st.markdown(
-        '<h2 class="section-title">🚀 Key Benefits</h2>',
-        unsafe_allow_html=True
-    )
-
-
     st.markdown("""
     <div class="card">
 
-        ✅ Early disease detection support<br><br>
+        <h3 style="color:#14532d;">
+            🚀 Key Benefits
+        </h3>
 
-        ✅ AI-based image classification<br><br>
-
-        ✅ Confidence score analysis<br><br>
-
-        ✅ Disease management guidance<br><br>
-
-        ✅ Farmer-friendly interface
+        <p>
+            ✅ Early disease detection support<br><br>
+            ✅ AI-based image classification<br><br>
+            ✅ Confidence score analysis<br><br>
+            ✅ Disease management guidance<br><br>
+            ✅ Farmer-friendly interface
+        </p>
 
     </div>
     """, unsafe_allow_html=True)
